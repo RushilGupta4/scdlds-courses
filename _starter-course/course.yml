@@ -1,0 +1,8 @@
+# Only "title" is required. Delete any line you don't need.
+title: "Course title"
+code: "CS-0000"
+time: "Mon and Wed, 10:10 to 11:40"
+location: "Room to be announced"
+
+# Optional: a plot, diagram or photo. Put the file in materials/, then remove the # below.
+# image: "picture.png"

@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<div class="title"><h1>Courses</h1></div>
+{% for semester in site.data.catalogue %}
+<section>
+  <h2>{{ semester.name }}</h2>
+  <ul class="catalogue">
+    {% for course in semester.courses %}
+    <li>
+      <div>
+        <a href="{{ course.url | escape }}">{{ course.title | escape }}</a>
+        {% if course.code or course.instructors %}<p class="meta">{{ course.code | escape }}{% if course.code and course.instructors %}, {% endif %}{{ course.instructors | escape }}</p>{% endif %}
+      </div>
+      {% if course.image %}<img src="{{ course.image | escape }}" alt="">{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>Courses will be listed here soon.</p>
+{% endfor %}

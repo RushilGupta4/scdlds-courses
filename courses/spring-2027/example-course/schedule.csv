@@ -1,0 +1,12 @@
+lecture,date,topic,slides,notes,recording,reading
+1,2027-01-18,Lorem ipsum dolor sit amet,01-slides.pdf,01-notes.pdf,https://example.com/recording,https://example.com/reading
+2,2027-01-20,Consectetur adipiscing elit,01-slides.pdf,,https://example.com/recording,
+3,2027-01-25,Sed do eiusmod tempor,01-slides.pdf,,,https://example.com/reading
+4,2027-01-27,Incididunt ut labore,01-slides.pdf,01-notes.pdf,,
+5-6,2027-02-01,A topic that takes two lectures,,,,
+,2027-02-08,Midterm exam,,,,
+7,2027-02-10,"A longer topic name that shows what happens when the text is too long to fit on a single line of the schedule",,,,
+,2027-03-08,Mid-term break,,,,
+8,2027-03-15,Ut enim ad minim veniam,,,,
+9,,A lecture without a date yet,,,,
+,2027-05-03,Final exam,,,,

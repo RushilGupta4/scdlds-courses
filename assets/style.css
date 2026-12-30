@@ -1,0 +1,113 @@
+/* The shared look of every course.
+   One grid, two related typefaces, and one accent colour for links and exams. */
+:root {
+  --ink: #1c1c1c;
+  --grey: #6a6a6a;
+  --line: #dcdcdc;
+  --accent: #b5122b;
+  --side: 11.5rem;   /* left column: section names and dates */
+  --right: 18rem;    /* right column: schedule links */
+  --serif: "Libertinus Serif", "Iowan Old Style", Palatino, serif;
+  --sans: "Libertinus Sans", Optima, Candara, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { max-width: 68rem; margin: 0 auto; padding: 0 2.5rem 7rem; color: var(--ink); background: #fff; font: 1.2rem/1.5 var(--serif); }
+h1, h2, h3 { font-weight: 400; line-height: 1.15; margin: 0; }
+h2 { font-size: 1.45rem; line-height: 1.8rem; }
+h3 { font-size: 1.2rem; font-style: italic; margin: 1.75rem 0 .4rem; }
+p, ul, ol, dl, table { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.2rem; }
+strong { font-weight: 600; }
+img { max-width: 100%; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: rgb(181 18 43 / .35); }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+header { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; font: 1.05rem var(--sans); }
+header img { display: block; height: 3.5rem; }
+
+/* Top of the page: title and course image */
+.title { display: grid; gap: 2.5rem 4rem; padding: 2.5rem 0 3.5rem; }
+.with-image { grid-template-columns: minmax(0, 1fr) 23.1rem; }
+.title h1 { font-size: clamp(2.5rem, 6vw, 4rem); letter-spacing: -.012em; line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; }
+.title p { margin: 0 0 .75rem; color: var(--grey); }
+.title img { width: 100%; max-height: 19.8rem; object-fit: contain; object-position: left top; }
+dl { display: flex; flex-wrap: wrap; gap: 1.25rem 3.5rem; margin: 0; padding-top: .15rem; font: 1.15rem/1.5 var(--sans); }
+dt { color: var(--grey); }
+dd { margin: 0; }
+
+/* Section name on the left, content on the right */
+section { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); margin-bottom: 3rem; }
+section > div { max-width: 40rem; overflow-wrap: break-word; }
+section > div > :first-child { margin-top: 0; }
+section > div > :last-child { margin-bottom: 0; }
+.wide { display: block; }
+.wide h2 { margin-bottom: .75rem; }
+pre { overflow-x: auto; font-size: .95rem; }
+
+table { border-collapse: collapse; font-family: var(--sans); font-size: 1.1rem; font-variant-numeric: lining-nums tabular-nums; }
+th, td { padding: .5rem 3rem .5rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+th { font-weight: 400; color: var(--grey); border: 0; }
+
+/* Schedule: the date sits in the left column, in line with the section names */
+.schedule { width: 100%; table-layout: fixed; margin: 0; }
+.schedule thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.schedule td { padding: .55rem 0; line-height: 1.5rem; }
+.date-column { width: calc(var(--side) - 3.5rem); }
+.number-column { width: 3.5rem; }
+.lecture-column { width: var(--side); }
+.files-column { width: var(--right); }
+.schedule .number { color: var(--grey); }
+.schedule .topic { padding-right: 2rem; font-family: var(--serif); font-size: 1.25rem; }
+.schedule .files a + a { margin-left: .9rem; }
+.schedule .exam .topic { color: var(--accent); }
+.schedule .break td { color: var(--grey); }
+.schedule .break .topic { font-style: italic; }
+
+.team, .catalogue { list-style: none; padding: 0; margin: 0; }
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; font-family: var(--sans); font-size: 1.1rem; }
+.team li { display: flex; gap: 1.1rem; }
+.team img { width: 6.05rem; height: 7.26rem; object-fit: cover; flex: none; }
+.team span { display: block; }
+.team .name { font: 1.35rem/1.35 var(--serif); }
+.team a { overflow-wrap: anywhere; }
+
+.catalogue li { display: grid; grid-template-columns: minmax(0, 1fr) 12.1rem; gap: 2.5rem; }
+.catalogue li + li { margin-top: 2.25rem; }
+.catalogue a { font-size: 1.65rem; line-height: 1.8rem; color: var(--ink); text-decoration: none; }
+.catalogue a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
+.catalogue .meta { margin: .2rem 0 0; color: var(--grey); font: 1.1rem/1.45 var(--sans); }
+.catalogue img { width: 100%; max-height: 8.8rem; object-fit: contain; object-position: left top; }
+
+/* Long equations scroll sideways instead of widening the page. */
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: .25rem 0; }
+
+@media (max-width: 58rem) {
+  :root { --side: 9.5rem; }
+  .with-image { grid-template-columns: minmax(0, 1fr); }
+  .title img { max-width: 28.6rem; }
+}
+
+@media (max-width: 46rem) {
+  body { padding: 0 1.25rem 4rem; font-size: 1.15rem; }
+  header { padding: 1.25rem 0; }
+  header img { height: 2.9rem; }
+  .title { gap: 1.75rem; padding: 1.5rem 0 2.75rem; }
+  dl { display: block; }
+  dl div { display: grid; grid-template-columns: 6.6rem 1fr; }
+  dl div + div { margin-top: .3rem; }
+  section { grid-template-columns: minmax(0, 1fr); row-gap: .75rem; margin-bottom: 2.75rem; }
+  .team { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .catalogue li { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .catalogue img { max-width: 15.4rem; }
+
+  .schedule, .schedule tbody { display: block; }
+  .schedule colgroup, .schedule .number, .schedule .files:empty { display: none; }
+  .schedule tr { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); padding: .6rem 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .schedule td { padding: 0; border: 0; }
+  .undated tr { grid-template-columns: 3.75rem minmax(0, 1fr); }
+  .undated .date span { position: absolute; clip-path: inset(50%); }
+  .schedule .topic, .schedule .files { grid-column: 2; }
+  .schedule .files a, .schedule .files a + a { display: inline-block; margin: 0 .9rem 0 0; padding: .3rem 0; }
+}

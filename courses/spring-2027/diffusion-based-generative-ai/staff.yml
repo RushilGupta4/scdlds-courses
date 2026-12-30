@@ -1,0 +1,16 @@
+- name: "Sandeep Juneja"
+  role: "Professor"
+  office_hours: "By appointment"
+  website: "https://sandeep-juneja.github.io"
+  photo: "sandeep-juneja.jpg"
+
+- name: "Agniv Bandyopadhyay"
+  role: "Teaching fellow"
+  office_hours: "By appointment"
+  photo: "agniv-bandyopadhyay.jpg"
+
+- name: "Rushil Gupta"
+  role: "Teaching assistant"
+  office_hours: "By appointment"
+  website: "https://rushilgupta.in"
+  photo: "rushil-gupta.jpg"

@@ -1,0 +1,27 @@
+# Builds the website on every change. If any course has a mistake, this fails and
+# lists what to fix. Vercel publishes the website separately.
+name: Check website
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+      - name: Check and build
+        run: bundle exec jekyll build
+      - name: Save the built website
+        uses: actions/upload-artifact@v7
+        with:
+          name: website
+          path: _site

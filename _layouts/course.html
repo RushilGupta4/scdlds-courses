@@ -1,0 +1,78 @@
+---
+layout: default
+---
+{% comment %} The shared design for every course. Changing it changes them all. {% endcomment %}
+{% assign others = page.offerings | where_exp: "item", "item.url != page.course_url" %}
+<div class="title{% if page.image %} with-image{% endif %}">
+  <div>
+    <p>{% if page.code %}{{ page.code | escape }}, {% endif %}{{ page.semester_name }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </div>
+  {% if page.image %}<img src="{{ page.image | escape }}" alt="">{% endif %}
+</div>
+
+{% if page.overview %}
+<section><h2>Overview</h2><div>{{ page.overview }}</div></section>
+{% endif %}
+
+{% if page.time or page.location or others.size > 0 %}
+<section>
+  <h2>Logistics</h2>
+  <dl>
+    {% if page.time %}<div><dt>Time</dt><dd>{{ page.time | escape }}</dd></div>{% endif %}
+    {% if page.location %}<div><dt>Location</dt><dd>{{ page.location | escape }}</dd></div>{% endif %}
+    {% if others.size > 0 %}<div><dt>Also taught</dt><dd>{% for offering in others %}<a href="{{ offering.url }}">{{ offering.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>{% endif %}
+  </dl>
+</section>
+{% endif %}
+
+{% if page.lectures.size > 0 %}
+<section class="wide">
+  <h2>Schedule</h2>
+  <table class="schedule{% unless page.has_dates %} undated{% endunless %}">
+    <colgroup>{% if page.has_dates %}<col class="date-column"><col class="number-column">{% else %}<col class="lecture-column">{% endif %}<col>{% if page.link_columns.size > 0 %}<col class="files-column">{% endif %}</colgroup>
+    <thead><tr>{% if page.has_dates %}<th scope="col">Date</th>{% endif %}<th scope="col">Lecture</th><th scope="col">Topic</th>{% if page.link_columns.size > 0 %}<th scope="col">Materials</th>{% endif %}</tr></thead>
+    <tbody>
+      {% for row in page.lectures %}
+      <tr{% if row.exam %} class="exam"{% elsif row.lecture == nil %} class="break"{% endif %}>
+        {% if page.has_dates %}
+        <td class="date">{% if row.date %}{{ row.date }}{% elsif row.lecture %}TBA{% endif %}</td>
+        <td class="number">{{ row.lecture | escape }}</td>
+        {% else %}
+        <td class="date">{% if row.lecture %}<span>Lecture{% if row.lecture contains "–" %}s{% endif %} </span>{{ row.lecture | escape }}{% endif %}</td>
+        {% endif %}
+        <td class="topic">{{ row.topic | escape }}</td>
+        {% if page.link_columns.size > 0 %}<td class="files">{% for column in page.link_columns %}{% if row[column] %}<a href="{{ row[column] | escape }}">{{ column | capitalize }}</a>{% endif %}{% endfor %}</td>{% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% if page.staff.size > 0 %}
+<section>
+  <h2>Teaching team</h2>
+  <ul class="team">
+    {% for person in page.staff %}
+    <li>
+      {% if person.photo %}<img src="{{ person.photo | escape }}" alt="">{% endif %}
+      <div>
+        <span class="name">{% if person.website %}<a href="{{ person.website | escape }}">{{ person.name | escape }}</a>{% else %}{{ person.name | escape }}{% endif %}</span>
+        {% if person.role %}<span>{{ person.role | escape }}</span>{% endif %}
+        {% if person.office_hours %}<span>Office hours: {{ person.office_hours | escape }}</span>{% endif %}
+        {% if person.email %}<a href="mailto:{{ person.email | escape }}">{{ person.email | escape }}</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if page.grading %}
+<section><h2>Grading policy</h2><div>{{ page.grading }}</div></section>
+{% endif %}
+
+{% if page.resources %}
+<section><h2>Resources</h2><div>{{ page.resources }}</div></section>
+{% endif %}

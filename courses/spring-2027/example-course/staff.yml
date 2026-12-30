@@ -1,0 +1,21 @@
+- name: "Instructor Name"
+  role: "Instructor"
+  email: "instructor@example.com"
+  website: "https://example.com/instructor"
+  office_hours: "Tue, 3:00 to 4:00 PM, Room 000"
+  photo: "person.png"
+
+- name: "Second Instructor"
+  role: "Instructor"
+  email: "second@example.com"
+  office_hours: "By appointment"
+  photo: "person.png"
+
+- name: "Teaching Assistant"
+  role: "Teaching assistant"
+  email: "ta@example.com"
+  office_hours: "Thu, 4:00 to 5:00 PM, Room 000"
+
+- name: "Another Assistant"
+  role: "Teaching assistant"
+  email: "ta2@example.com"

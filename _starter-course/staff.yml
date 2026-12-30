@@ -1,0 +1,12 @@
+# One block per person, each starting with a dash. Only "name" is required.
+# Anyone whose role includes "Instructor" or "Professor" is also named on the homepage.
+# You can add website: and photo: too (a photo is a file name in materials/).
+- name: "Instructor Name"
+  role: "Instructor"
+  email: "instructor@example.com"
+  office_hours: "Tue, 15:00 to 16:00, Room 000"
+
+- name: "Assistant Name"
+  role: "Teaching assistant"
+  email: "ta@example.com"
+  office_hours: "Thu, 16:00 to 17:00, Room 000"

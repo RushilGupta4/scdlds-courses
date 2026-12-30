@@ -1,0 +1,26 @@
+# Settings for the whole website. Course details do NOT go here:
+# they live in each course's own folder under courses/.
+
+title: SCDLDS Courses
+center_name: Safexpress Centre for Data, Learning and Decision Sciences, Ashoka University
+
+# The logo at the top of every page, and the website it links to.
+logo: /assets/logo.png
+center_url: https://scdlds.ashoka.edu.in/
+
+# The final web address, e.g. https://courses.example.in (no slash at the end).
+# Fill this in once the domain is confirmed.
+url: ""
+baseurl: ""
+
+markdown: kramdown
+kramdown:
+  auto_id_prefix: "h-"   # keeps headings in course text from clashing with section links
+
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
